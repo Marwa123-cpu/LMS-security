@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SECURITY: do not send this page's address to other websites -->
+  <meta name="referrer" content="no-referrer">
+  <title>SafeLearn LMS - Choose your role</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth">
+  <div class="role-page">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div class="brand-name">SafeLearn <span>LMS</span></div>
+    </div>
+    <h1>Who are you?</h1>
+    <p class="lead">Choose your role to log in or create your account.</p>
+
+    <!-- SECURITY (5.1 Display only): choosing a card only remembers the role
+         for the next page. The SERVER still checks the real role of the
+         account at login - choosing "Admin" here gives no extra rights. -->
+    <div class="role-grid">
+      <button type="button" class="role-card" data-role="Student">
+        <span class="role-icon">🎓</span>
+        <span class="role-title">Student</span>
+        <span class="role-text">Courses, materials, assignments and grades</span>
+      </button>
+      <button type="button" class="role-card" data-role="Lecturer">
+        <span class="role-icon">📘</span>
+        <span class="role-title">Lecturer</span>
+        <span class="role-text">Lecturers, module leaders, TAs and librarians</span>
+      </button>
+      <button type="button" class="role-card" data-role="StudentAffairs">
+        <span class="role-icon">🗂️</span>
+        <span class="role-title">Student Affairs</span>
+        <span class="role-text">Registrar, exams office, advisors and management</span>
+      </button>
+      <button type="button" class="role-card" data-role="Admin">
+        <span class="role-icon">🛡️</span>
+        <span class="role-title">Admin</span>
+        <span class="role-text">IT administrators and security officers</span>
+      </button>
+    </div>
+    <p class="auth-foot">KH6000CMD Security · SafeLearn LMS</p>
+  </div>
+  <script src="js/roles.js"></script>
+</body>
+</html>

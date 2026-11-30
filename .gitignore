@@ -1,0 +1,14 @@
+# Never upload these to GitHub (proposal 5.2: secrets in .env)
+node_modules/
+*.key
+*.pem
+firebase-key*.json
+
+# Runtime folders: uploaded files, logs, backups, local test database
+sandbox/
+storage/
+logs/
+backups/
+data/
+
+# Firebase private key - never upload to GitHub

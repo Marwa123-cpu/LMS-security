@@ -1,0 +1,30 @@
+{
+  "name": "safeee",
+  "version": "1.0.0",
+  "description": "SafeLearn LMS - a secure Learning Management System (KH6000CMD Security coursework)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "backup": "node scripts/backup.js",
+    "test:security": "node scripts/security-tests.js",
+    "audit": "npm audit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.1",
+    "firebase-admin": "^14.5.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1",
+    "winston": "^3.17.0"
+  }
+}

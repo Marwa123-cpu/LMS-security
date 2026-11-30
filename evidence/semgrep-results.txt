@@ -1,0 +1,157 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 51 files tracked by git with 235 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      36      51          Community     235                                                                
+  js              182      27                                                                                           
+                                                                                                                        
+                    
+                    
+┌──────────────────┐
+│ 12 Code Findings │
+└──────────────────┘
+                     
+    scripts/backup.js
+   ❯❯❱ javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length
+          ❰❰ Blocking ❱❱
+          The call to 'createDecipheriv' with the Galois Counter Mode (GCM) mode of operation is missing an 
+          expected authentication tag length. If the expected authentication tag length is not specified or 
+          otherwise checked, the application might be tricked into verifying a shorter-than-expected        
+          authentication tag. This can be abused by an attacker to spoof ciphertexts or recover the implicit
+          authentication key of GCM, allowing arbitrary forgeries.                                          
+          Details: https://sg.run/NbGG1                                                                     
+                                                                                                            
+           32┆ const decipher = crypto.createDecipheriv('aes-256-gcm', aesKey, buf.subarray(0, 12));
+             
+    server.js
+     ❱ ajinabraham.njsscan.good.good_helmet_checks.helmet_header_x_powered_by
+          ❰❰ Blocking ❱❱
+          Default X-Powered-By is removed or modified. More information: https://helmetjs.github.io/docs/hide-
+          powered-by/                                                                                         
+          Details: https://sg.run/YeP4                                                                        
+                                                                                                              
+           16┆ app.disable('x-powered-by');                         // do not reveal "Express"
+   
+     ❱ ajinabraham.njsscan.good.good_helmet_checks.helmet_header_check_csp
+          ❰❰ Blocking ❱❱
+          Content Security Policy header is present. More Information: https://helmetjs.github.io/docs/csp/
+          Details: https://sg.run/D0Go                                                                     
+                                                                                                           
+           20┆ helmet({
+           21┆   contentSecurityPolicy: {
+           22┆     directives: {
+           23┆       defaultSrc: ["'self'"],
+           24┆       scriptSrc: ["'self'"],                       // only our own JS files, no inline
+               scripts                                                                               
+           25┆       styleSrc: ["'self'"],
+           26┆       imgSrc: ["'self'", 'data:'],
+           27┆       fontSrc: ["'self'"],                        // ZAP finding: helmet's default allowed
+               any https: font                                                                           
+           28┆       objectSrc: ["'none'"],
+           29┆       frameAncestors: ["'none'"],                  // cannot be put inside an iframe
+               (clickjacking)                                                                      
+             [hid 8 additional lines, adjust with --max-lines-per-finding] 
+   
+     ❱ ajinabraham.njsscan.good.good_helmet_checks.helmet_header_referrer_policy
+          ❰❰ Blocking ❱❱
+          Referrer-Policy header is present. More information: https://helmetjs.github.io/docs/referrer-
+          policy/                                                                                       
+          Details: https://sg.run/p0bL                                                                  
+                                                                                                        
+           20┆ helmet({
+           21┆   contentSecurityPolicy: {
+           22┆     directives: {
+           23┆       defaultSrc: ["'self'"],
+           24┆       scriptSrc: ["'self'"],                       // only our own JS files, no inline
+               scripts                                                                               
+           25┆       styleSrc: ["'self'"],
+           26┆       imgSrc: ["'self'", 'data:'],
+           27┆       fontSrc: ["'self'"],                        // ZAP finding: helmet's default allowed
+               any https: font                                                                           
+           28┆       objectSrc: ["'none'"],
+           29┆       frameAncestors: ["'none'"],                  // cannot be put inside an iframe
+               (clickjacking)                                                                      
+             [hid 8 additional lines, adjust with --max-lines-per-finding] 
+                       
+    src/routes/admin.js
+   ❯❯❱ ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection
+          ❰❰ Blocking ❱❱
+          Untrusted user input in findOne() function can result in NoSQL Injection.
+          Details: https://sg.run/0q35                                             
+                                                                                   
+           41┆ if (await db.findOne('users', [['email', '==', email]])) {
+            ⋮┆----------------------------------------
+          184┆ if (await db.findOne('courses', [['code', '==', code]])) return res.status(400).json({
+               error: 'This course code already exists.' });                                         
+                         
+    src/routes/affairs.js
+   ❯❯❱ ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection
+          ❰❰ Blocking ❱❱
+          Untrusted user input in findOne() function can result in NoSQL Injection.
+          Details: https://sg.run/0q35                                             
+                                                                                   
+           38┆ if (await db.findOne('users', [['email', '==', email]])) return res.status(400).json({
+               error: 'This email is already used.' });                                              
+                      
+    src/routes/auth.js
+     ❱ ajinabraham.njsscan.good.good_ratelimiting.rate_limit_control
+          ❰❰ Blocking ❱❱
+          This application has API rate limiting controls.
+          Details: https://sg.run/Xx4b                    
+                                                          
+            8┆ const rateLimit = require('express-rate-limit');
+   
+   ❯❯❱ ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection
+          ❰❰ Blocking ❱❱
+          Untrusted user input in findOne() function can result in NoSQL Injection.
+          Details: https://sg.run/0q35                                             
+                                                                                   
+           50┆ const user = await db.findOne('users', [['email', '==', email]]);
+   
+    ❯❱ ajinabraham.njsscan.crypto.timing_attack_node.node_timing_attack
+          ❰❰ Blocking ❱❱
+          String comparisons using '===', '!==', '!=' and '==' is vulnerable to timing attacks. A timing      
+          attack allows the attacker to learn potentially sensitive information by, for example, measuring how
+          long it takes for the application to respond to a request.  More info:                              
+          https://nodejs.org/en/learn/getting-started/security-best-practices#information-exposure-through-   
+          timing-attacks-cwe-208                                                                              
+          Details: https://sg.run/BDR2                                                                        
+                                                                                                              
+          139┆ if (password !== confirmPassword) return res.status(400).json({ error: 'The two passwords
+               do not match.' });                                                                       
+   
+   ❯❯❱ ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection
+          ❰❰ Blocking ❱❱
+          Untrusted user input in findOne() function can result in NoSQL Injection.
+          Details: https://sg.run/0q35                                             
+                                                                                   
+          143┆ if (await db.findOne('users', [['email', '==', email]])) {
+                         
+    src/routes/student.js
+   ❯❯❱ ajinabraham.njsscan.database.nosql_find_injection.node_nosqli_injection
+          ❰❰ Blocking ❱❱
+          Untrusted user input in findOne() function can result in NoSQL Injection.
+          Details: https://sg.run/0q35                                             
+                                                                                   
+           63┆ const existing = await db.findOne('submissions', [['studentId', '==', req.user.userId],
+               ['assignmentId', '==', a.assignmentId]]);                                              
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 12 (12 blocking)
+ • Rules run: 218
+ • Targets scanned: 51
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 2
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 218 rules on 51 files: 12 findings.
+

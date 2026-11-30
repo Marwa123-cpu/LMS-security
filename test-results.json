@@ -1,0 +1,394 @@
+[
+  {
+    "section": "POST only",
+    "name": "GET request to the API is refused",
+    "expected": "HTTP 405",
+    "actual": "HTTP 405 Only POST requests are allowed.",
+    "pass": true
+  },
+  {
+    "section": "POST only",
+    "name": "PUT request to the API is refused",
+    "expected": "HTTP 405",
+    "actual": "HTTP 405 Only POST requests are allowed.",
+    "pass": true
+  },
+  {
+    "section": "Token",
+    "name": "Request without a token is refused",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401 Please log in.",
+    "pass": true
+  },
+  {
+    "section": "Token",
+    "name": "Tampered token (role changed to Admin) is refused",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401 Your session has expired. Please log in again.",
+    "pass": true
+  },
+  {
+    "section": "Token",
+    "name": "Unsigned token (\"alg: none\") is refused",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401 Your session has expired. Please log in again.",
+    "pass": true
+  },
+  {
+    "section": "Token",
+    "name": "Server renews the 30-minute session (X-New-Token header)",
+    "expected": "header present",
+    "actual": "header present",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Student cannot open Admin user list",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You do not have permission to do this.",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Student Affairs cannot create Admin accounts",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You do not have permission to do this.",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Admin cannot change grades",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You do not have permission to do this.",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Lecturer cannot open a course they do not teach",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You do not teach this course.",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Student cannot see materials of a course they are not enrolled in",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You are not enrolled in this course.",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "Program renamed to .pdf (MZ header) is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: The file is a program (executable).",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "EICAR virus test file is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: Virus signature found (EICAR).",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "PDF with hidden JavaScript is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: PDF contains scripts or embedded files.",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "Word file with macros is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: Office file contains macros.",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "ZIP containing an .exe is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: Dangerous file inside the archive (run-me.exe).",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "Fake image containing PHP code is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: File content does not match its type.",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "Not-allowed file type (.html) is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 File rejected: File type not allowed.",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "File bigger than 10 MB is rejected",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 The file is too large (maximum 10 MB).",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "Rejected files are deleted from the sandbox",
+    "expected": "0 files left",
+    "actual": "0 files left",
+    "pass": true
+  },
+  {
+    "section": "Sandbox",
+    "name": "Clean PDF is accepted",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 Submitted successfully. The file passed all safety checks.",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Student B cannot download Student A's submission (IDOR)",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You are not allowed to download this file.",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Student A can download their own submission",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Student B's grade list does not include Student A's grade",
+    "expected": "0 rows",
+    "actual": "0 rows",
+    "pass": true
+  },
+  {
+    "section": "RBAC",
+    "name": "Draft grade is hidden from the student until published",
+    "expected": "Not published yet",
+    "actual": "Not published yet",
+    "pass": true
+  },
+  {
+    "section": "Injection",
+    "name": "NoSQL injection in login ({\"$ne\": null} as email) is refused",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Some of the information is missing or not valid.",
+    "pass": true
+  },
+  {
+    "section": "Injection",
+    "name": "Object instead of text in an ID field is refused",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Some of the information is missing or not valid.",
+    "pass": true
+  },
+  {
+    "section": "Injection",
+    "name": "Path traversal ID (\"../../etc/passwd\") is refused",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Some of the information is missing or not valid.",
+    "pass": true
+  },
+  {
+    "section": "Injection",
+    "name": "XSS text is returned as plain text (browser shows it with textContent, it never runs)",
+    "expected": "returned unchanged as text",
+    "actual": "returned unchanged as text",
+    "pass": true
+  },
+  {
+    "section": "Errors",
+    "name": "Broken request gives a general error (no technical details)",
+    "expected": "HTTP 400 \"Invalid request.\"",
+    "actual": "HTTP 400 \"Invalid request.\"",
+    "pass": true
+  },
+  {
+    "section": "Passwords",
+    "name": "Password shorter than 10 characters is refused",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Password must be at least 10 characters.",
+    "pass": true
+  },
+  {
+    "section": "Passwords",
+    "name": "Password without numbers is refused",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Password must contain numbers.",
+    "pass": true
+  },
+  {
+    "section": "Passwords",
+    "name": "Password is stored as a bcrypt hash, not plain text",
+    "expected": "starts with $2",
+    "actual": "$2a$",
+    "pass": true
+  },
+  {
+    "section": "Headers",
+    "name": "Content-Security-Policy header is set",
+    "expected": "present",
+    "actual": "present",
+    "pass": true
+  },
+  {
+    "section": "Headers",
+    "name": "X-Content-Type-Options: nosniff",
+    "expected": "nosniff",
+    "actual": "nosniff",
+    "pass": true
+  },
+  {
+    "section": "Headers",
+    "name": "Strict-Transport-Security (HTTPS only) header is set",
+    "expected": "present",
+    "actual": "present",
+    "pass": true
+  },
+  {
+    "section": "Headers",
+    "name": "X-Powered-By header is hidden",
+    "expected": "absent",
+    "actual": "absent",
+    "pass": true
+  },
+  {
+    "section": "Headers",
+    "name": "CSP has no wildcard font source (ZAP finding fixed)",
+    "expected": "font-src 'self'",
+    "actual": "font-src 'self'",
+    "pass": true
+  },
+  {
+    "section": "Headers",
+    "name": "API answers are never cached (Cache-Control: no-store)",
+    "expected": "no-store",
+    "actual": "no-store",
+    "pass": true
+  },
+  {
+    "section": "Token",
+    "name": "Old token cannot be used after logout",
+    "expected": "HTTP 401",
+    "actual": "HTTP 401 Your session has expired. Please log in again.",
+    "pass": true
+  },
+  {
+    "section": "Lock",
+    "name": "After 5 wrong passwords even the CORRECT password is refused",
+    "expected": "HTTP 401 locked",
+    "actual": "HTTP 401 Account is locked for 15 minutes after too many wrong passwords.",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "\"LOGIN_FAILED\" events are logged",
+    "expected": "logged",
+    "actual": "logged",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "\"ACCOUNT_LOCKED\" events are logged",
+    "expected": "logged",
+    "actual": "logged",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "\"ACCESS_DENIED\" events are logged",
+    "expected": "logged",
+    "actual": "logged",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "\"HARMFUL_FILE\" events are logged",
+    "expected": "logged",
+    "actual": "logged",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "\"GRADE_CHANGED\" events are logged",
+    "expected": "logged",
+    "actual": "logged",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "\"LOGOUT\" events are logged",
+    "expected": "logged",
+    "actual": "logged",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "Passwords and tokens never appear in the logs",
+    "expected": "not found",
+    "actual": "not found",
+    "pass": true
+  },
+  {
+    "section": "Privacy",
+    "name": "Sign-up WITHOUT accepting the privacy notice is refused",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 Please read and accept the privacy notice to create an account.",
+    "pass": true
+  },
+  {
+    "section": "Privacy",
+    "name": "Student cannot delete accounts",
+    "expected": "HTTP 403",
+    "actual": "HTTP 403 You do not have permission to do this.",
+    "pass": true
+  },
+  {
+    "section": "Privacy",
+    "name": "Delete is refused if the typed email does not match",
+    "expected": "HTTP 400",
+    "actual": "HTTP 400 The email you typed does not match. Nothing was deleted.",
+    "pass": true
+  },
+  {
+    "section": "Privacy",
+    "name": "Admin can delete an account permanently (right to erasure)",
+    "expected": "HTTP 200",
+    "actual": "HTTP 200 Account deleted permanently, with 0 submission(s) and their files.",
+    "pass": true
+  },
+  {
+    "section": "Privacy",
+    "name": "Deleted account no longer exists in the database",
+    "expected": "not found",
+    "actual": "not found",
+    "pass": true
+  },
+  {
+    "section": "Lock",
+    "name": "Change-password: 5 wrong current passwords lock the account and end the session",
+    "expected": "HTTP 401 locked, then 401",
+    "actual": "HTTP 401, then 401",
+    "pass": true
+  },
+  {
+    "section": "Logging",
+    "name": "Unknown email typed at login is not stored in the logs (only a hash)",
+    "expected": "not found",
+    "actual": "not found",
+    "pass": true
+  },
+  {
+    "section": "Rate limit",
+    "name": "Too many failed logins in one minute are blocked (HTTP 429)",
+    "expected": "HTTP 429",
+    "actual": "HTTP 429 after 3 more tries",
+    "pass": true
+  }
+]

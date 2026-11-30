@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SECURITY: do not send this page's address to other websites -->
+  <meta name="referrer" content="no-referrer">
+  <title>SafeLearn LMS - Privacy notice</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- REGULATIONS (GDPR Articles 12-14, Egypt PDPL 151/2020, FERPA):
+       users must be told, in simple words, what data is collected,
+       why, who can see it, how long it is kept and what their rights are. -->
+  <main class="container privacy">
+    <div class="brand privacy-brand">
+      <div class="logo">S</div>
+      <div class="brand-name">SafeLearn <span>LMS</span></div>
+    </div>
+
+    <section class="card">
+      <h2>Privacy notice</h2>
+      <p class="card-sub">Version 1.0 · Simpsons University · SafeLearn Learning Management System</p>
+
+      <h3>1. Who is responsible for your data</h3>
+      <p>Simpsons University is responsible for the personal data in SafeLearn. Questions or requests go to the
+        <strong>Data Protection Officer (DPO)</strong>: dpo@safelearn.edu</p>
+
+      <h3>2. What data we collect</h3>
+      <ul>
+        <li>Your full name, university email and role (Student, Lecturer, Student Affairs or Admin).</li>
+        <li>Your password, saved only as a bcrypt hash (nobody can read it, not even the Admin).</li>
+        <li>For students: the courses you are enrolled in, the files you submit, your grades and feedback.</li>
+        <li>For staff: the materials, assignments and announcements you post.</li>
+        <li>Security logs: what action was done, when, and from which IP address.</li>
+      </ul>
+      <p>We do <strong>not</strong> collect your phone number, address, date of birth, ID number or payment details.</p>
+
+      <h3>3. Why we use it (purpose and legal basis)</h3>
+      <ul>
+        <li><strong>Teaching and assessment</strong>: to give you your courses, receive your work and publish grades
+          (needed for the education contract between you and the university).</li>
+        <li><strong>Security</strong>: logs are used only to protect accounts and find attacks (legitimate interest and legal duty).</li>
+      </ul>
+      <p>Your data is never sold or used for advertising.</p>
+
+      <h3>4. Who can see your data</h3>
+      <ul>
+        <li><strong>You</strong> see your own courses, files and published grades only.</li>
+        <li><strong>Lecturers</strong> see the submissions and grades of the courses they teach only.</li>
+        <li><strong>Student Affairs</strong> sees grade reports but cannot change grades.</li>
+        <li><strong>Admin</strong> manages accounts and security logs but cannot open grades or submissions.</li>
+      </ul>
+      <p>This follows FERPA: education records are only seen by university staff with a real educational need.</p>
+
+      <h3>5. Where it is stored and how it is protected</h3>
+      <p>Data is stored in the Firebase Realtime Database (Google Cloud) and on the university server. It is protected with
+        HTTPS, encryption at rest, a firewall, a web application firewall, role-based access, account locking and encrypted backups.</p>
+
+      <h3>6. How long we keep it</h3>
+      <ul>
+        <li>Accounts, submissions and grades: while you study or work at the university, then as required by university rules.</li>
+        <li>Security logs: kept for security and legal reasons, and contain only your user ID, not your name or email.</li>
+      </ul>
+
+      <h3>7. Your rights</h3>
+      <ul>
+        <li><strong>Access</strong>: see your own data in your dashboard.</li>
+        <li><strong>Correction</strong>: ask the Admin or your lecturer to correct wrong data (every change is logged).</li>
+        <li><strong>Deletion</strong>: ask the DPO to delete your account. The Admin can permanently delete it with all your submissions and files.</li>
+        <li><strong>Complaint</strong>: contact the DPO, or the Personal Data Protection Centre in Egypt.</li>
+      </ul>
+
+      <h3>8. Data breaches</h3>
+      <p>If your data is leaked, the university will inform the regulator within 72 hours and tell you if you are at risk.</p>
+
+      <p class="switch"><a href="signup.html">Back to sign up</a> · <a href="index.html">Log in</a></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SECURITY: do not send this page's address to other websites -->
+  <meta name="referrer" content="no-referrer">
+  <title>SafeLearn LMS - Create account</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth">
+  <div class="auth-wrap">
+    <aside class="auth-brand">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div class="brand-name">SafeLearn <span>LMS</span></div>
+      </div>
+      <div>
+        <h1>Join SafeLearn.<br><span>Start learning today.</span></h1>
+        <p class="lead">Create your account to reach your courses, materials, assignments and grades.</p>
+        <ul class="features">
+          <li><span class="dot">1</span> Choose your role and create your account</li>
+          <li><span class="dot">2</span> Students start at once; staff are approved by the Admin</li>
+          <li><span class="dot">3</span> Log in to your own dashboard</li>
+        </ul>
+      </div>
+      <p class="auth-foot">Every account is saved securely in the SafeLearn database.</p>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="role-chosen">Signing up as <strong id="chosen-role"></strong> · <a href="roles.html">change role</a></p>
+        <p class="hint">Staff accounts (Lecturer, Student Affairs, Admin) must be approved by the Admin before first login.</p>
+
+        <!-- SECURITY: sent by signup.js as a POST request. The SERVER checks the role:
+             Student accounts work at once; staff roles wait for Admin approval. -->
+        <form id="signup-form" autocomplete="on">
+          <label>Full name
+            <input name="fullName" required maxlength="80" autocomplete="name" placeholder="e.g. Ahmed Ali">
+          </label>
+          <label>Email
+            <input type="email" name="email" required maxlength="100" autocomplete="email" placeholder="name@safelearn.edu">
+          </label>
+          <!-- The role chosen on the first page. The SERVER checks it is a real role,
+               and staff roles must be approved by the Admin before first login. -->
+          <input type="hidden" name="role">
+          <label>Password
+            <input type="password" name="password" required maxlength="128" autocomplete="new-password">
+            <span class="hint">At least 10 characters, with letters and numbers.</span>
+          </label>
+          <label>Confirm password
+            <input type="password" name="confirmPassword" required maxlength="128" autocomplete="new-password">
+          </label>
+          <!-- REGULATIONS (GDPR Articles 7 and 13, Egypt PDPL): the user must be told how
+               their data is used and agree BEFORE the account is created.
+               The SERVER refuses the sign-up if this box is not ticked. -->
+          <label class="consent">
+            <input type="checkbox" name="acceptPrivacy" required>
+            <span>I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a> (how SafeLearn uses my data).</span>
+          </label>
+          <button type="submit">Create account</button>
+        </form>
+        <p id="signup-msg" class="msg"></p>
+
+        <p class="switch">Already have an account? <a href="index.html">Log in</a> · <a href="privacy.html">Privacy notice</a></p>
+        <p class="secure-note">🔒 Your password is stored safely (hashed with bcrypt)</p>
+      </div>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

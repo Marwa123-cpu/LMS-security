@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SECURITY: do not send this page's address to other websites -->
+  <meta name="referrer" content="no-referrer">
+  <title>SafeLearn - Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- SECURITY (5.1 Display only): this page shows nothing until the SERVER
+       confirms the login token and the role (see startPage() in api.js).
+       All data below is filled in with textContent only. -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div class="brand-name">SafeLearn <span>LMS</span></div>
+      <span class="role-badge">Admin</span>
+    </div>
+    <div class="right">
+      <div class="user-chip"><span class="avatar" id="avatar">?</span><span id="who"></span></div>
+      <button id="logout" class="light" type="button">Log out</button>
+    </div>
+  </header>
+
+  <nav class="subnav">
+    <a href="#users-sec">Users</a>
+    <a href="#courses-sec">Courses</a>
+    <a href="#logs-sec">Security logs</a>
+    <a href="#news">Announcements</a>
+    <a href="#account">My account</a>
+  </nav>
+
+  <main class="container">
+    <div class="hero">
+      <h2>Welcome, <span id="welcome-name"></span></h2>
+      <p>Manage accounts, roles and courses, and keep an eye on the security logs.</p>
+      <div class="chips">
+          <span class="chip">Accounts</span>
+          <span class="chip">Courses</span>
+          <span class="chip">Security logs</span>
+      </div>
+    </div>
+
+    <section class="card" id="users-sec">
+      <h2>Users</h2>
+      <p class="card-sub">All accounts. Approve, disable or unlock an account, or delete it permanently when a person asks (GDPR right to erasure).</p>
+      <p id="users-msg" class="msg"></p>
+      <div id="users"></div>
+
+      <h3>Create a user</h3>
+      <form id="create-user">
+        <label>Full name <input name="fullName" required maxlength="80"></label>
+        <label>Email <input name="email" type="email" required maxlength="100"></label>
+        <label>Role
+          <select name="role" required>
+            <option value="Admin">Admin</option>
+            <option value="StudentAffairs">Student Affairs</option>
+            <option value="Lecturer">Lecturer</option>
+            <option value="Student">Student</option>
+          </select>
+        </label>
+        <label>Password <input name="password" type="password" required maxlength="128" autocomplete="new-password"></label>
+        <button type="submit">Create</button>
+      </form>
+      <p id="create-user-msg" class="msg"></p>
+
+      <div class="grid-2">
+        <div>
+          <h3>Change a user's role</h3>
+          <form id="set-role">
+            <label>User <select name="userId" class="user-select" required></select></label>
+            <label>New role
+              <select name="role" required>
+            <option value="Admin">Admin</option>
+            <option value="StudentAffairs">Student Affairs</option>
+            <option value="Lecturer">Lecturer</option>
+            <option value="Student">Student</option>
+              </select>
+            </label>
+            <button type="submit">Change role</button>
+          </form>
+          <p id="set-role-msg" class="msg"></p>
+        </div>
+        <div>
+          <h3>Reset a user's password</h3>
+          <form id="reset-password">
+            <label>User <select name="userId" class="user-select" required></select></label>
+            <label>New password <input name="newPassword" type="password" required maxlength="128" autocomplete="new-password"></label>
+            <button type="submit">Reset</button>
+          </form>
+          <p id="reset-password-msg" class="msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="courses-sec">
+      <h2>Courses</h2>
+      <p class="card-sub">Create courses and assign their lecturers.</p>
+      <div id="courses"></div>
+      <div class="grid-2">
+        <div>
+          <h3>Create a course</h3>
+          <form id="create-course">
+            <label>Code <input name="code" required maxlength="20" placeholder="KH6000CMD"></label>
+            <label>Title <input name="title" required maxlength="100"></label>
+            <label>Department <input name="department" required maxlength="60"></label>
+            <button type="submit">Create</button>
+          </form>
+          <p id="create-course-msg" class="msg"></p>
+        </div>
+        <div>
+          <h3>Assign a lecturer</h3>
+          <form id="assign-lecturer">
+            <label>Course <select name="courseId" id="course-select" required></select></label>
+            <label>Lecturer <select name="lecturerId" id="lecturer-select" required></select></label>
+            <button type="submit">Assign</button>
+          </form>
+          <p id="assign-lecturer-msg" class="msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="logs-sec">
+      <h2>Security logs</h2>
+      <p class="card-sub">The latest 200 security events. Only Admin can see this.</p>
+      <button id="refresh-logs" class="light" type="button">Refresh</button>
+      <div id="logs"></div>
+    </section>
+
+    <section class="card" id="news">
+      <h2>Announcements</h2>
+      <div id="announcements"></div>
+    </section>
+
+    <section class="card" id="account">
+      <h2>My account</h2>
+      <p class="card-sub">Change your password. You will be logged out on all devices.</p>
+      <form id="password-form">
+        <label>Current password <input name="currentPassword" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <label>New password <input name="newPassword" type="password" required maxlength="128" autocomplete="new-password"></label>
+        <button type="submit">Change password</button>
+      </form>
+      <p id="password-msg" class="msg"></p>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SECURITY: do not send this page's address to other websites -->
+  <meta name="referrer" content="no-referrer">
+  <title>SafeLearn LMS - Log in</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth">
+  <div class="auth-wrap">
+    <aside class="auth-brand">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div class="brand-name">SafeLearn <span>LMS</span></div>
+      </div>
+      <div>
+        <h1>Learn safely.<br><span>Teach confidently.</span></h1>
+        <p class="lead">One secure place for courses, materials, assignments and grades, for every student and staff member.</p>
+        <ul class="features">
+          <li><span class="dot">✓</span> Encrypted connection on every page</li>
+          <li><span class="dot">✓</span> Each role sees only what it should</li>
+          <li><span class="dot">✓</span> Every uploaded file is checked first</li>
+        </ul>
+      </div>
+      <p class="auth-foot">KH6000CMD Security · SafeLearn LMS</p>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="role-chosen">Logging in as <strong id="chosen-role"></strong> · <a href="roles.html">change role</a></p>
+
+        <!-- SECURITY: no "action" or "method" here - the form is sent by login.js
+             as a POST request (never GET), so the password is never put in the URL -->
+        <form id="login-form" autocomplete="on">
+          <label>Email
+            <input type="email" name="email" required maxlength="100" autocomplete="username" placeholder="name@safelearn.edu">
+          </label>
+          <label>Password
+            <input type="password" name="password" required maxlength="128" autocomplete="current-password" placeholder="••••••••••">
+          </label>
+          <button type="submit">Log in</button>
+        </form>
+        <p id="login-msg" class="msg"></p>
+
+        <p class="switch">Don't have an account? <a href="signup.html">Create one</a> · <a href="privacy.html">Privacy notice</a></p>
+        <p class="secure-note">🔒 Your connection and password are protected</p>
+      </div>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

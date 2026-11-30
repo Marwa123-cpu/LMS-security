@@ -1,0 +1,14 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "users":         { ".indexOn": ["email", "role"] },
+    "courses":       { ".indexOn": ["code"] },
+    "materials":     { ".indexOn": ["courseId"] },
+    "assignments":   { ".indexOn": ["courseId"] },
+    "submissions":   { ".indexOn": ["assignmentId", "studentId", "courseId"] },
+    "announcements": { ".indexOn": ["courseId"] },
+    "logs":          { ".indexOn": ["createdAt", "action"] }
+  }
+}

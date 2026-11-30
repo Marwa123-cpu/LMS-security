@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SECURITY: do not send this page's address to other websites -->
+  <meta name="referrer" content="no-referrer">
+  <title>SafeLearn - Student</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- SECURITY (5.1 Display only): this page shows nothing until the SERVER
+       confirms the login token and the role (see startPage() in api.js).
+       All data below is filled in with textContent only. -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div class="brand-name">SafeLearn <span>LMS</span></div>
+      <span class="role-badge">Student</span>
+    </div>
+    <div class="right">
+      <div class="user-chip"><span class="avatar" id="avatar">?</span><span id="who"></span></div>
+      <button id="logout" class="light" type="button">Log out</button>
+    </div>
+  </header>
+
+  <nav class="subnav">
+    <a href="#course">My courses</a>
+    <a href="#materials-sec">Learning materials</a>
+    <a href="#assignments-sec">Assignments</a>
+    <a href="#grades-sec">My grades</a>
+    <a href="#news">Announcements</a>
+    <a href="#account">My account</a>
+  </nav>
+
+  <main class="container">
+    <div class="hero">
+      <h2>Welcome, <span id="welcome-name"></span></h2>
+      <p>Your courses, materials, assignments and grades, all in one place.</p>
+      <div class="chips">
+          <span class="chip">Courses</span>
+          <span class="chip">Materials</span>
+          <span class="chip">Assignments</span>
+          <span class="chip">Grades</span>
+      </div>
+    </div>
+
+    <section class="card" id="course">
+      <h2>My courses</h2>
+      <p class="card-sub">Choose a course to see its materials and assignments.</p>
+      <form id="pick-course">
+        <label>Course <select id="course-select" required></select></label>
+      </form>
+    </section>
+
+    <section class="card" id="materials-sec">
+      <h2>Learning materials</h2>
+      <div id="materials"><p class="muted">Choose a course first.</p></div>
+    </section>
+
+    <section class="card" id="assignments-sec">
+      <h2>Assignments</h2>
+      <div id="assignments"><p class="muted">Choose a course first.</p></div>
+      <h3>Submit an assignment</h3>
+      <form id="submit-form">
+        <label>Assignment <select name="assignmentId" id="assignment-select" required></select></label>
+        <label>File <input name="file" type="file" required accept=".pdf,.docx,.pptx,.zip,.txt,.png,.jpg,.jpeg"><span class="hint">PDF, DOCX, PPTX, ZIP, TXT, PNG, JPG · max 10 MB · checked in the sandbox</span></label>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="submit-msg" class="msg"></p>
+    </section>
+
+    <section class="card" id="grades-sec">
+      <h2>My grades</h2>
+      <div id="grades"></div>
+    </section>
+
+    <section class="card" id="news">
+      <h2>Announcements</h2>
+      <div id="announcements"></div>
+    </section>
+
+    <section class="card" id="account">
+      <h2>My account</h2>
+      <p class="card-sub">Change your password. You will be logged out on all devices.</p>
+      <form id="password-form">
+        <label>Current password <input name="currentPassword" type="password" required maxlength="128" autocomplete="current-password"></label>
+        <label>New password <input name="newPassword" type="password" required maxlength="128" autocomplete="new-password"></label>
+        <button type="submit">Change password</button>
+      </form>
+      <p id="password-msg" class="msg"></p>
+    </section>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
